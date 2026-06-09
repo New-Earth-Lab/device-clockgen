@@ -1,0 +1,27 @@
+[Unit]
+Description=BNC Clock Generator Control Service
+Requires=spiders-aeronmd.service
+
+[Service]
+User=rtc
+Slice=rtc.slice
+UMask=0000
+Type=notify
+TimeoutStartSec=300
+WorkingDirectory=/opt/spiders/bin
+
+Environment=SUB_CONTROL_URI='aeron:ipc'
+Environment=SUB_CONTROL_STREAM=1831
+Environment=PUB_STATUS_URI='aeron:ipc'
+Environment=PUB_STATUS_STREAM=1832
+Environment=JULIA_PROJECT=/opt/spiders/device-clockgen/
+Environment=JULIA_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/opt/julia/bin/julia -e "using ClockGenService; ClockGenService.main(ARGS)"
+NotifyAccess=all
+AllowedCPUs=28
+CPUAffinity=28
+
+
+[Install]
+WantedBy=multi-user.target

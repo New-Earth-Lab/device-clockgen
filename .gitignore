@@ -1,0 +1,43 @@
+# Build artifacts / dirs
+build/
+deps/build.log
+
+# Compiled binaries / objects
+*.o
+*.so
+*.dylib
+*.dll
+*.a
+
+# Large data
+*.fits
+*.gif
+*.mat
+*.npy
+*.npz
+
+# Editor swap / backup files
+.*.swp
+.*.swo
+*~
+*.bak
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+
+# Secrets
+.env
+*.pem
+*.key
+id_rsa
+
+# Julia
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+/docs/build/
+LocalPreferences.toml
